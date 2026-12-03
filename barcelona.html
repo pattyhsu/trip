@@ -307,6 +307,16 @@
   @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
   /* ── MOBILE ── */
+  /* private cost view: double-tap the nav logo */
+  body:not(.show-cost) .cost-only { display: none !important; }
+  .nav-logo { cursor: default; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .tl-cost { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 10px; background: rgba(43,111,143,0.08); color: var(--moss); font-size: 12px; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+  .tl-cost-note { color: rgba(42,31,26,0.45); }
+  .day-cost { margin-top: 8px; font-size: 13px; color: var(--moss); letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .day-extra { margin: 4px 0 0; padding-left: 28px; font-size: 12px; color: rgba(42,31,26,0.5); line-height: 1.8; }
+  .day-extra span:not(:last-child)::after { content: ' · '; }
+  @media (max-width: 768px) { .day-extra { padding-left: 0; } }
+  @media print { .cost-only { display: none !important; } }
   @media (max-width: 768px) {
     .hero { min-height: 100svh; }
     .hero-lines { display: none; }
@@ -600,6 +610,7 @@
         <div class="day-date">11月25日 · 週三</div>
         <div class="day-title">出發 · 兩邊同一天上飛機</div>
         <div class="day-subtitle">Donald 洛杉磯下午起飛 · 爸媽和 Patty 桃園深夜起飛 · 都在巴黎轉</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -626,6 +637,7 @@
           <span class="timeline-tag tag-culture">爸 · 媽 · Patty</span>
           <div class="timeline-name">✈️ BR87 起飛 · 777-300ER</div>
           <div class="timeline-desc">14 小時 20 分。吃完第一餐就睡，巴黎是早上六點五十到。</div>
+          <div class="tl-cost cost-only" data-usd="150.24" data-eur="0.00">US$150.24<span class="tl-cost-note"> · Aeroplan 3 × 92,500 點＋稅</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -635,9 +647,11 @@
           <span class="timeline-tag tag-culture">Donald</span>
           <div class="timeline-name">✈️ AF023 洛杉磯 → 巴黎 · 777-300</div>
           <div class="timeline-desc">LAX Terminal B 出發，10 小時 55 分。隔天上午 11:15 到戴高樂 2E。</div>
+          <div class="tl-cost cost-only" data-usd="348.00" data-eur="0.00">US$348.00</div>
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="290.24">Gestion Urbana Only You US$290.24</span></div>
   </div>
 
   <!-- ═══ DAY 2 ═══ -->
@@ -648,6 +662,7 @@
         <div class="day-date">11月26日 · 週四</div>
         <div class="day-title">兩班都經巴黎 · 下午四個人到齊</div>
         <div class="day-subtitle">爸媽和 Patty 11:45 到 · Donald 2:00 PM 到 · L'Antiquari 晚餐</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -684,6 +699,7 @@
           <span class="timeline-tag tag-culture">飛行</span>
           <div class="timeline-name">✈️ VY8061 巴黎 → 巴塞隆納</div>
           <div class="timeline-desc">1 小時 55 分。11:45 到 El Prat。</div>
+          <div class="tl-cost cost-only" data-usd="825.12" data-eur="0.00">US$825.12<span class="tl-cost-note"> · 3人＋托運</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -703,6 +719,7 @@
           <span class="timeline-tag tag-hotel">住宿</span>
           <div class="timeline-name">🏨 爸媽和 Patty 到 BLESS · 放行李</div>
           <div class="timeline-desc">機場到 Plaça de Catalunya 車程約 30 分鐘。還不能入住就先寄放行李出去走。</div>
+          <div class="tl-cost cost-only" data-usd="31.87" data-eur="0.00">US$31.87<span class="tl-cost-note"> · Cabify · 房間 1 Bilt 139,880 點</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -740,9 +757,11 @@
           <div class="timeline-name">🍷 L'Antiquari Gastronòmic</div>
           <div class="timeline-desc">Carrer de Neptú 4，Gràcia。從 BLESS 搭計程車約 15 分鐘，7:10 出發。Astronòmic 15 道套餐，€75／人。座位 7:30–9:30，吃完直接回去睡。</div>
           <div class="timeline-warning warn-gold">⚠️ 要準時，遲到會被取消</div>
+          <div class="tl-cost cost-only" data-usd="351.81" data-eur="0.00">US$351.81</div>
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="29.63">Cabify US$29.63</span><span data-usd="4.84">Starbucks US$4.84</span></div>
   </div>
 
   <!-- ═══ DAY 3 ═══ -->
@@ -753,6 +772,7 @@
         <div class="day-date">11月27日 · 週五</div>
         <div class="day-title">音樂宮 · 奎爾宮 · 聖家堂</div>
         <div class="day-subtitle">Palau de la Música · Palau Güell · Cañete · Sagrada Família · Can Plaça</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -779,6 +799,7 @@
           <span class="timeline-tag tag-culture">建築</span>
           <div class="timeline-name">🎼 加泰隆尼亞音樂宮 Palau de la Música</div>
           <div class="timeline-desc">從 Couleur Café 走約 3 分鐘。自助參觀約 50 分鐘，彩色玻璃天頂和整面馬賽克。</div>
+          <div class="tl-cost cost-only" data-usd="105.54" data-eur="0.00">US$105.54<span class="tl-cost-note"> · 門票</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -789,6 +810,7 @@
           <div class="timeline-name">🏛️ 奎爾宮 Palau Güell</div>
           <div class="timeline-desc">高第早期的豪宅，Carrer Nou de la Rambla 3–5。從音樂宮搭計程車約 10 分鐘，走路約 20 分鐘。參觀約 45 分鐘，屋頂有彩色煙囪。門票官網或現場買。看完在皇家廣場坐一下，1:00 吃午餐。</div>
           <div class="timeline-warning warn-gold">⚠️ 爸媽累了就跳過，先回飯店休息，11/28 逛完波蓋利亞再去</div>
+          <div class="tl-cost cost-only" data-usd="65.94" data-eur="0.00">US$65.94<span class="tl-cost-note"> · 門票</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -798,6 +820,7 @@
           <span class="timeline-tag tag-meal">午餐</span>
           <div class="timeline-name">🍤 Cañete</div>
           <div class="timeline-desc">Carrer de la Unió 17，從奎爾宮走約 3 分鐘。坐下來慢慢吃。2:45 搭計程車去聖家堂，約 15 分鐘。</div>
+          <div class="tl-cost cost-only" data-usd="194.14" data-eur="0.00">US$194.14</div>
         </div>
       </div>
       <div class="timeline-item">
@@ -808,6 +831,7 @@
           <div class="timeline-name">⛪ 聖家堂 Sagrada Família · 好時旅遊導覽</div>
           <div class="timeline-desc">下午的光從西側彩繪玻璃進來，中殿整片紅橘色，是一天最好看的時段。看完約 5:00，出來剛好日落。</div>
           <div class="timeline-warning warn-gold">⚠️ 集合地點和時間以好時旅遊通知為準，提早 15 分鐘到</div>
+          <div class="tl-cost cost-only" data-usd="91.71" data-eur="0.00">US$91.71<span class="tl-cost-note"> · Laie 書店；導覽費另計</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -826,9 +850,11 @@
           <span class="timeline-tag tag-meal">晚餐</span>
           <div class="timeline-name">🍷 Can Plaça</div>
           <div class="timeline-desc">Rambla de Catalunya，從 BLESS 走路 2 分鐘。</div>
+          <div class="tl-cost cost-only" data-usd="170.45" data-eur="0.00">US$170.45</div>
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="15.34">Cabify US$15.34</span><span data-usd="4.84">Starbucks US$4.84</span><span data-usd="43.95">Wood World US$43.95</span><span data-usd="30.77">Duck Store US$30.77</span></div>
   </div>
 
   <!-- ═══ DAY 4 ═══ -->
@@ -839,6 +865,7 @@
         <div class="day-date">11月28日 · 週六</div>
         <div class="day-title">哥德區導覽 · Braseria Barcelona</div>
         <div class="day-subtitle">Barri Gòtic · Braseria Barcelona · Uber Eats</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -856,6 +883,7 @@
           <span class="timeline-tag tag-meal">早餐</span>
           <div class="timeline-name">☕ 早餐 · 外面吃</div>
           <div class="timeline-desc">飯店附近找咖啡館，10:00 前到集合點。</div>
+          <div class="tl-cost cost-only" data-usd="26.61" data-eur="0.00">US$26.61<span class="tl-cost-note"> · McDonald's</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -866,6 +894,7 @@
           <div class="timeline-name">🏰 哥德區徒步導覽 · Klook</div>
           <div class="timeline-desc">集合在 Plaça de Catalunya 的 Hard Rock Cafe 門口，BLESS 對面。中文導覽約 2 小時：主教座堂、國王廣場、古羅馬遺址、隱藏的小廣場。</div>
           <div class="timeline-warning warn-gold">⚠️ 窄巷扒手多，包背前面</div>
+          <div class="tl-cost cost-only" data-usd="153.97" data-eur="0.00">US$153.97<span class="tl-cost-note"> · 4人，NT$5,052</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -884,9 +913,11 @@
           <span class="timeline-tag tag-meal">晚餐</span>
           <div class="timeline-name">🛵 Uber Eats</div>
           <div class="timeline-desc">叫外送回 BLESS 吃。</div>
+          <div class="tl-cost cost-only" data-usd="58.79" data-eur="0.00">US$58.79</div>
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="198.11">Torrons Vicens 杏仁糖 US$198.11</span><span data-usd="28.38">Pans &amp; Company US$28.38</span></div>
   </div>
 
   <!-- ═══ DAY 5 ═══ -->
@@ -897,6 +928,7 @@
         <div class="day-date">11月29日 · 週日</div>
         <div class="day-title">包車 · Tarragona 羅馬古城 · Sitges</div>
         <div class="day-subtitle">Tarragona · La Cuineta · Sitges · Albe Barcelona</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -923,6 +955,7 @@
           <span class="timeline-tag tag-culture">古城</span>
           <div class="timeline-name">🏛️ Tarragona 羅馬古城</div>
           <div class="timeline-desc">世界遺產。大教堂、古羅馬圓形競技場、地中海陽台 Balcó del Mediterrani。</div>
+          <div class="tl-cost cost-only" data-usd="7.69" data-eur="0.00">US$7.69<span class="tl-cost-note"> · 超市</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -962,6 +995,7 @@
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="42.69">El Corte Inglés US$42.69</span><span data-usd="9.34">La Capell US$9.34</span></div>
   </div>
 
   <!-- ═══ DAY 6 ═══ -->
@@ -972,6 +1006,7 @@
         <div class="day-date">11月30日 · 週一</div>
         <div class="day-title">高第建築徒步導覽 · Suculent</div>
         <div class="day-subtitle">Casa Vicens · Casa Milà · Casa Batlló · Suculent</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -989,6 +1024,7 @@
           <span class="timeline-tag tag-culture">導覽</span>
           <div class="timeline-name">🏛️ 高第建築徒步導覽</div>
           <div class="timeline-desc">The Touring Pandas 中文導覽，9:30–12:30。Casa Vicens 門口集合，走路參觀 Casa Vicens、Casa Milà，到 Casa Batlló 結束。</div>
+          <div class="tl-cost cost-only" data-usd="439.49" data-eur="0.00">US$439.49<span class="tl-cost-note"> · 4人，€399.97</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -1010,6 +1046,7 @@
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="6.03">El Corte Inglés US$6.03</span><span data-usd="40.71">Sercobesa US$40.71</span></div>
   </div>
 
   <!-- ═══ DAY 7 ═══ -->
@@ -1020,6 +1057,7 @@
         <div class="day-date">12月1日 · 週二</div>
         <div class="day-title">分頭回家</div>
         <div class="day-subtitle">爸媽經阿姆斯特丹回台北 · Patty Donald 回洛杉磯</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -1046,6 +1084,7 @@
           <span class="timeline-tag tag-culture">Patty · Donald</span>
           <div class="timeline-name">🎨 畢卡索導覽</div>
           <div class="timeline-desc">Viator 英文導覽，10:00–11:30。畢卡索美術館，Carrer de Montcada 20。</div>
+          <div class="tl-cost cost-only" data-usd="86.78" data-eur="0.00">US$86.78<span class="tl-cost-note"> · 2人</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -1064,6 +1103,7 @@
           <span class="timeline-tag tag-hotel">Patty · Donald</span>
           <div class="timeline-name">🚕 Patty · Donald 退房去機場</div>
           <div class="timeline-desc">3:00 PM 起飛。</div>
+          <div class="tl-cost cost-only" data-usd="0.00" data-eur="132.00">€132.00<span class="tl-cost-note"> · BLESS 房間 1 到店付</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -1073,6 +1113,7 @@
           <span class="timeline-tag tag-culture">爸 · 媽</span>
           <div class="timeline-name">✈️ KL1514 巴塞隆納 → 阿姆斯特丹</div>
           <div class="timeline-desc">3:35 PM 到史基浦，轉機 4 小時 45 分，8:20 PM 接 KL807 直飛台北。</div>
+          <div class="tl-cost cost-only" data-usd="658.89" data-eur="0.00">US$658.89<span class="tl-cost-note"> · Virgin 224,000 點＋稅</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -1091,6 +1132,7 @@
           <span class="timeline-tag tag-culture">Patty · Donald</span>
           <div class="timeline-name">✈️ AF1649 巴塞隆納 → 巴黎</div>
           <div class="timeline-desc">5:00 PM 到戴高樂，轉機 1 小時 55 分，6:55 PM 接 AF026 直飛洛杉磯。</div>
+          <div class="tl-cost cost-only" data-usd="292.98" data-eur="0.00">US$292.98<span class="tl-cost-note"> · Flying Blue 220,000 哩＋稅</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -1108,7 +1150,7 @@
 </div>
 
 <!-- TRIP COST -->
-<div class="confirmed-section split-section">
+<div class="confirmed-section split-section cost-only">
   <div class="confirmed-inner">
     <details class="cost-fold">
     <summary class="confirmed-header"><h3>💰 旅費</h3></summary>
@@ -1171,6 +1213,27 @@
       window.scrollTo({ top, behavior: 'smooth' });
     }
   }
+
+  // Private cost view: double-tap / double-click the logo. Remembered on this device only.
+  (function () {
+    const KEY = 'bcn-show-cost';
+    const body = document.body;
+    const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+    const apply = on => { body.classList.toggle('show-cost', on); try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} };
+    const money = (u, e) => [u ? 'US$' + u.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '', e ? '€' + e.toFixed(2) : ''].filter(Boolean).join(' · ');
+    document.querySelectorAll('.day-block').forEach(day => {
+      let u = 0, e = 0;
+      day.querySelectorAll('[data-usd]').forEach(el => { u += parseFloat(el.dataset.usd) || 0; e += parseFloat(el.dataset.eur) || 0; });
+      const out = day.querySelector('.day-cost');
+      if (out) out.textContent = (u || e) ? '當天 ' + money(u, e) : '';
+    });
+    if (location.hash === '#cost') apply(true); else apply(read());
+    let last = 0;
+    document.querySelector('.nav-logo').addEventListener('click', () => {
+      const now = Date.now();
+      if (now - last < 400) { apply(!body.classList.contains('show-cost')); last = 0; } else last = now;
+    });
+  })();
 
   // Highlight active nav btn on scroll
   const dayIds = ['day1','day2','day3','day4','day5','day6','day7'];
