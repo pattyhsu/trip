@@ -49,6 +49,18 @@
     color: var(--cream);
     letter-spacing: 3px;
   }
+  .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .nav-home {
+    color: rgba(247,239,228,0.55);
+    text-decoration: none;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 4px 10px 4px 0;
+    border-right: 1px solid rgba(194,112,61,0.3);
+    white-space: nowrap;
+  }
+  .nav-home:hover { color: var(--gold-light); }
   .nav-days {
     display: flex;
     gap: 6px;
@@ -367,12 +379,16 @@
     footer { padding: 40px 16px; }
     .sticky-nav { padding: 0 16px; }
     .nav-logo { font-size: 16px; }
+    .nav-left { gap: 8px; }
+    .nav-home { font-size: 11px; padding-right: 8px; letter-spacing: 0; }
   }
   @media (max-width: 380px) {
     .hero-title { font-size: 58px; }
     .timeline-time { width: 56px; font-size: 11px; }
     .timeline-name { font-size: 13px; }
-    .nav-btn { padding: 4px 8px; font-size: 10px; }
+    .nav-btn { padding: 4px 6px; font-size: 10px; }
+    .nav-days { gap: 4px; }
+    .nav-logo { font-size: 14px; letter-spacing: 1px; }
   }
   @media (max-width: 768px) { .hero-title { font-size: 14vw; } }
 </style>
@@ -382,7 +398,10 @@
 
 <!-- STICKY NAV -->
 <nav class="sticky-nav">
-  <div class="nav-logo">巴塞隆納</div>
+  <div class="nav-left">
+    <a class="nav-home" href="./" aria-label="回到所有旅程">‹ 旅程</a>
+    <div class="nav-logo">巴塞隆納</div>
+  </div>
   <div class="nav-days">
     <button class="nav-btn" onclick="scrollToDay('day1')">25</button>
     <button class="nav-btn" onclick="scrollToDay('day2')">26</button>
