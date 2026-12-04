@@ -312,13 +312,33 @@
     .timeline-name { font-size: 13px; }
     .nav-btn { padding: 4px 8px; font-size: 10px; }
   }
+  .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .nav-left .nav-logo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .nav-home {
+    color: rgba(247,239,228,0.55);
+    text-decoration: none;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 4px 10px 4px 0;
+    border-right: 1px solid rgba(194,112,61,0.3);
+    white-space: nowrap;
+  }
+  .nav-home:hover { color: var(--gold-light, #e8c4a0); }
+  @media (max-width: 768px) {
+    .nav-left { gap: 8px; }
+    .nav-home { font-size: 11px; padding-right: 8px; letter-spacing: 0; }
+  }
 </style>
 </head>
 <body>
 
 <!-- STICKY NAV -->
 <nav class="sticky-nav">
-  <div class="nav-logo">茂宜島</div>
+  <div class="nav-left">
+    <a class="nav-home" href="./" aria-label="回到所有旅程">‹ 旅程</a>
+    <div class="nav-logo">茂宜島</div>
+  </div>
   <div class="nav-days">
     <button class="nav-btn" onclick="scrollToDay('day1')">28</button>
     <button class="nav-btn" onclick="scrollToDay('day2')">29</button>
