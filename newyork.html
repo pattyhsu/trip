@@ -247,11 +247,6 @@
   .hotel-nights { font-size: 11px; letter-spacing: 2px; color: rgba(184,137,62,0.6); text-transform: uppercase; margin-bottom: 8px; }
   .hotel-name { font-size: 18px; font-weight: 300; color: var(--cream); margin-bottom: 8px; }
   .hotel-note { font-size: 13px; color: rgba(247,241,232,0.4); line-height: 1.7; }
-  .hotel-intro { font-size: 13px; color: rgba(247,241,232,0.55); line-height: 1.9; text-align: center; max-width: 620px; margin: -16px auto 36px; }
-  .hotel-area { font-size: 14px; letter-spacing: 2px; color: var(--cream); margin: 0 0 14px; }
-  .hotel-area span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--gold); margin-left: 6px; }
-  .hotel-cards.three { grid-template-columns: repeat(3, 1fr); margin-bottom: 36px; }
-  .hotel-cards.three:last-child { margin-bottom: 0; }
 
   /* ── MUST DO ── */
   .mustdo { padding: 64px 24px; max-width: 800px; margin: 0 auto; }
@@ -301,7 +296,7 @@
     .timeline-desc { font-size: 12px; line-height: 1.75; }
     .timeline-warning { font-size: 11px; }
     .hotels { padding: 48px 16px; }
-    .hotel-cards, .hotel-cards.three { grid-template-columns: 1fr; gap: 12px; }
+    .hotel-cards { grid-template-columns: 1fr; gap: 12px; }
     .hotel-card { padding: 22px 18px; }
     .mustdo { padding: 48px 16px; }
     .mustdo-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
@@ -389,7 +384,7 @@
     <div class="info-card">
       <div class="info-card-icon">🏨</div>
       <div class="info-card-label">住宿</div>
-      <div class="info-card-value">曼哈頓<br>（4晚）</div>
+      <div class="info-card-value">Park Hyatt New York<br>（4晚）</div>
     </div>
     <div class="info-card">
       <div class="info-card-icon">👥</div>
@@ -408,7 +403,7 @@
       <div class="confirmed-code">CUAFRR</div>
     </div>
     <div class="confirmed-row">
-      <div class="confirmed-name">飯店 · 12/24–12/28 · 4晚</div>
+      <div class="confirmed-name">Park Hyatt New York · 12/24–12/28 · 4晚</div>
       <div class="confirmed-code pending">⚠️ 待訂位</div>
     </div>
     <div class="confirmed-row">
@@ -450,7 +445,7 @@
       <div class="day-header-info">
         <div class="day-date">12月24日 · 週四 · 平安夜</div>
         <div class="day-title">洛杉磯 → 紐約</div>
-        <div class="day-subtitle">AA4 LAX 1:30 PM → JFK 9:52 PM · 進市區入住</div>
+        <div class="day-subtitle">AA4 LAX 1:30 PM → JFK 9:52 PM · 入住 Park Hyatt</div>
       </div>
     </div>
 
@@ -487,7 +482,8 @@
         <div class="timeline-time">11:00 PM</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-hotel">住宿</span>
-          <div class="timeline-name">🏨 入住飯店</div>
+          <div class="timeline-name">🏨 入住 Park Hyatt</div>
+          <div class="timeline-desc">153 W 57th St，6th 和 7th Ave 之間。</div>
         </div>
       </div>
     </div>
@@ -516,7 +512,7 @@
         <div class="timeline-content">
           <span class="timeline-tag tag-garden">散步</span>
           <div class="timeline-name">🎄 洛克斐勒中心聖誕樹</div>
-          <div class="timeline-desc">早上人少。</div>
+          <div class="timeline-desc">飯店走路約 10 分鐘。早上人少。</div>
         </div>
       </div>
       <div class="timeline-item">
@@ -552,7 +548,7 @@
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">晚餐</span>
           <div class="timeline-name">🍶 At Cave · 和 Jiang Shu</div>
-          <div class="timeline-desc">Jiang Shu 的餐廳。East Village（103 E 2nd St）。</div>
+          <div class="timeline-desc">Jiang Shu 的餐廳。East Village（103 E 2nd St）。F 線 57 St → 2 Av，約 20 分鐘。回程計程車。</div>
         </div>
       </div>
     </div>
@@ -589,7 +585,7 @@
         <div class="timeline-content">
           <span class="timeline-tag tag-shopping">Donald</span>
           <div class="timeline-name">☕ Nolita 咖啡</div>
-          <div class="timeline-desc">Elizabeth St、Mott St 小店。</div>
+          <div class="timeline-desc">F 線 57 St → Broadway–Lafayette St。Elizabeth St、Mott St 小店。</div>
         </div>
       </div>
       <div class="timeline-item">
@@ -634,7 +630,7 @@
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">晚餐</span>
           <div class="timeline-name">🐝 L'Abeille · 和 Howard</div>
-          <div class="timeline-desc">Howard 的餐廳。Tribeca（412 Greenwich St，Laight St 口）。</div>
+          <div class="timeline-desc">Howard 的餐廳。Tribeca（412 Greenwich St，Laight St 口）。1 線 59 St–Columbus Circle → Franklin St，約 20 分鐘。回程計程車。</div>
         </div>
       </div>
     </div>
@@ -658,7 +654,7 @@
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">早午餐</span>
           <div class="timeline-name">🥐 Balthazar</div>
-          <div class="timeline-desc">SoHo（80 Spring St）。</div>
+          <div class="timeline-desc">SoHo（80 Spring St）。F 線 57 St → Broadway–Lafayette St。</div>
         </div>
       </div>
       <div class="timeline-item">
@@ -750,52 +746,6 @@
   </div>
 
 </div>
-
-<!-- HOTEL OPTIONS -->
-<section class="hotels">
-  <div class="hotels-inner">
-    <p class="hotels-title">住宿候選 · 4晚</p>
-    <p class="hotel-intro">SoHo／Tribeca：兩頓晚餐都近，車程約 10–15 分鐘。<br>第五大道：聖誕樹、櫥窗走路到，兩頓晚餐車程約 20–30 分鐘。</p>
-
-    <h3 class="hotel-area">SoHo · Tribeca<span>Downtown</span></h3>
-    <div class="hotel-cards three">
-      <div class="hotel-card">
-        <div class="hotel-nights">Tribeca · 377 Greenwich St</div>
-        <div class="hotel-name">The Greenwich Hotel</div>
-        <div class="hotel-note">L'Abeille 同一條街，走路 3 分鐘。安靜，有室內泳池。</div>
-      </div>
-      <div class="hotel-card">
-        <div class="hotel-nights">SoHo · 79 Crosby St</div>
-        <div class="hotel-name">Crosby Street Hotel</div>
-        <div class="hotel-note">Firmdale。SoHo 中心，兩家餐廳都約 10 分鐘。</div>
-      </div>
-      <div class="hotel-card">
-        <div class="hotel-nights">SoHo · 310 West Broadway</div>
-        <div class="hotel-name">Soho Grand Hotel</div>
-        <div class="hotel-note">SoHo 和 Tribeca 交界，L'Abeille 走路約 10 分鐘。</div>
-      </div>
-    </div>
-
-    <h3 class="hotel-area">第五大道<span>Midtown</span></h3>
-    <div class="hotel-cards three">
-      <div class="hotel-card">
-        <div class="hotel-nights">5th Ave &amp; 55th St</div>
-        <div class="hotel-name">The Peninsula New York</div>
-        <div class="hotel-note">頂樓酒吧冬天有暖氣圓頂座位。聖誕樹走路約 8 分鐘。</div>
-      </div>
-      <div class="hotel-card">
-        <div class="hotel-nights">5th Ave &amp; 55th St · Marriott</div>
-        <div class="hotel-name">The St. Regis New York</div>
-        <div class="hotel-note">King Cole Bar。Peninsula 斜對面。可用 Marriott 點數。</div>
-      </div>
-      <div class="hotel-card">
-        <div class="hotel-nights">5th Ave &amp; 41st St · Hyatt</div>
-        <div class="hotel-name">Andaz 5th Avenue</div>
-        <div class="hotel-note">Bryant Park 冬季市集在隔壁。可用 Hyatt 點數。</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="footer-kanji">冬</div>
