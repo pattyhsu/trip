@@ -198,25 +198,12 @@
     border: 1px solid rgba(184,137,62,0.2); overflow: hidden; position: relative;
   }
   .day-map iframe { width: 100%; height: 100%; border: none; }
-  .route-map { width: 100%; height: 100%; background: var(--cream); }
-  .route-map .leaflet-tile-pane { filter: saturate(0.5) sepia(0.08); }
-  .route-pin {
-    width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #fff;
-    border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35);
-    font: 600 11px/18px 'Cormorant Garamond', serif; text-align: center; white-space: nowrap;
-  }
-  .route-pin.wide { width: auto; padding: 0 5px; border-radius: 11px; }
-  .map-open {
-    position: absolute; top: 10px; right: 10px; z-index: 1001;
-    background: rgba(248,245,239,0.95); color: var(--sepia); text-decoration: none;
-    font-size: 11px; letter-spacing: 1px; padding: 4px 10px; border: 1px solid rgba(184,137,62,0.35);
-  }
   .map-label {
     position: absolute; bottom: 10px; left: 10px;
     background: rgba(26,31,43,0.85); color: var(--gold);
     font-size: 9px; letter-spacing: 2px; padding: 4px 10px;
     font-family: 'Cormorant Garamond', serif; text-transform: uppercase;
-    pointer-events: none; z-index: 1001;
+    pointer-events: none; z-index: 1;
   }
 
   /* ── TIMELINE ── */
@@ -343,7 +330,6 @@
     .nav-home { font-size: 11px; padding-right: 8px; letter-spacing: 0; }
   }
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -477,8 +463,7 @@
 
     <div class="day-map">
       <div class="map-label">JFK → Park Hyatt</div>
-      <div class="route-map" data-mode="car" data-stops="[[&quot;JFK 第 8 航廈&quot;, 40.6467, -73.7898], [&quot;Park Hyatt&quot;, 40.7653, -73.979]]"></div>
-      <a class="map-open" href="https://www.google.com/maps/dir/?api=1&amp;origin=40.6467%2C-73.7898&amp;destination=40.7653%2C-73.979&amp;travelmode=driving" target="_blank" rel="noopener">Google 地圖路線 ↗</a>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d60000!2d-73.88!3d40.705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x0%3A0x1!2sJFK+Terminal+8!3m2!1d40.6467!2d-73.7898!4m5!1s0x0%3A0x2!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="timeline">
@@ -542,8 +527,7 @@
 
     <div class="day-map">
       <div class="map-label">Central Park → At Cave</div>
-      <div class="route-map" data-mode="foot" data-stops="[[&quot;Park Hyatt&quot;, 40.7653, -73.979], [&quot;Bethesda 噴泉&quot;, 40.774, -73.9708], [&quot;Bow Bridge&quot;, 40.7756, -73.9718], [&quot;At Cave&quot;, 40.7231, -73.9864]]"></div>
-      <a class="map-open" href="https://www.google.com/maps/dir/?api=1&amp;origin=40.7653%2C-73.979&amp;destination=40.7231%2C-73.9864&amp;travelmode=walking&amp;waypoints=40.774%2C-73.9708%7C40.7756%2C-73.9718" target="_blank" rel="noopener">Google 地圖路線 ↗</a>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d25000!2d-73.978!3d40.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e2!4m5!1s0x0%3A0x1!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!4m5!1s0x0%3A0x2!2sBethesda+Fountain+Central+Park!3m2!1d40.774!2d-73.9708!4m5!1s0x0%3A0x3!2sBow+Bridge+Central+Park!3m2!1d40.7756!2d-73.9718!4m5!1s0x0%3A0x4!2sAt+Cave+103+E+2nd+St+New+York!3m2!1d40.7231!2d-73.9864!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="timeline">
@@ -606,8 +590,7 @@
 
     <div class="day-map">
       <div class="map-label">Nolita → 中國城 → DUMBO → L'Abeille</div>
-      <div class="route-map" data-mode="foot" data-stops="[[&quot;Broadway–Lafayette St 站&quot;, 40.7254, -73.9962], [&quot;Nolita&quot;, 40.7226, -73.9945], [&quot;SoHo&quot;, 40.725, -73.999], [&quot;Nom Wah Tea Parlor&quot;, 40.7144, -73.9981], [&quot;布魯克林大橋入口&quot;, 40.7126, -74.0041], [&quot;DUMBO&quot;, 40.7033, -73.9894], [&quot;9/11 紀念園&quot;, 40.7115, -74.0134], [&quot;L&#x27;Abeille&quot;, 40.7218, -74.0101]]"></div>
-      <a class="map-open" href="https://www.google.com/maps/dir/?api=1&amp;origin=40.7254%2C-73.9962&amp;destination=40.7218%2C-74.0101&amp;travelmode=walking&amp;waypoints=40.7226%2C-73.9945%7C40.725%2C-73.999%7C40.7144%2C-73.9981%7C40.7126%2C-74.0041%7C40.7033%2C-73.9894%7C40.7115%2C-74.0134" target="_blank" rel="noopener">Google 地圖路線 ↗</a>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m64!1m12!1m3!1d14000!2d-74.0!3d40.714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m49!3e2!4m5!1s0x0%3A0x1!2sBroadway-Lafayette+St+Station!3m2!1d40.7254!2d-73.9962!4m5!1s0x0%3A0x2!2sNolita+New+York!3m2!1d40.7226!2d-73.9945!4m5!1s0x0%3A0x3!2sSoHo+New+York!3m2!1d40.725!2d-73.999!4m5!1s0x0%3A0x4!2sNom+Wah+Tea+Parlor+13+Doyers+St!3m2!1d40.7144!2d-73.9981!4m5!1s0x0%3A0x5!2sBrooklyn+Bridge+Pedestrian+Entrance!3m2!1d40.7126!2d-74.0041!4m5!1s0x0%3A0x6!2sDUMBO+Brooklyn!3m2!1d40.7033!2d-73.9894!4m5!1s0x0%3A0x7!2s9%2F11+Memorial!3m2!1d40.7115!2d-74.0134!4m5!1s0x0%3A0x8!2sL%27Abeille+412+Greenwich+St!3m2!1d40.7218!2d-74.0101!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="timeline">
@@ -698,8 +681,7 @@
 
     <div class="day-map">
       <div class="map-label">West Village → Cha-An → High Line → 劇院 → 聖誕樹</div>
-      <div class="route-map" data-mode="foot" data-stops="[[&quot;Bleecker St&quot;, 40.7329, -74.0036], [&quot;Washington Square Park&quot;, 40.7312, -73.9971], [&quot;Cha-An&quot;, 40.7295, -73.9887], [&quot;High Line（Gansevoort St）&quot;, 40.7398, -74.0083], [&quot;Chelsea Market&quot;, 40.7424, -74.0061], [&quot;Belasco Theatre&quot;, 40.7568, -73.9838], [&quot;洛克斐勒中心聖誕樹&quot;, 40.7587, -73.9787], [&quot;Bergdorf Goodman&quot;, 40.7637, -73.9737], [&quot;Park Hyatt&quot;, 40.7653, -73.979]]"></div>
-      <a class="map-open" href="https://www.google.com/maps/dir/?api=1&amp;origin=40.7329%2C-74.0036&amp;destination=40.7653%2C-73.979&amp;travelmode=walking&amp;waypoints=40.7312%2C-73.9971%7C40.7295%2C-73.9887%7C40.7398%2C-74.0083%7C40.7424%2C-74.0061%7C40.7568%2C-73.9838%7C40.7587%2C-73.9787%7C40.7637%2C-73.9737" target="_blank" rel="noopener">Google 地圖路線 ↗</a>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m70!1m12!1m3!1d22000!2d-73.99!3d40.748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m55!3e2!4m5!1s0x0%3A0x1!2sBleecker+St+West+Village!3m2!1d40.7329!2d-74.0036!4m5!1s0x0%3A0x2!2sWashington+Square+Park!3m2!1d40.7312!2d-73.9971!4m5!1s0x0%3A0x3!2sCha-An+Teahouse+230+E+9th+St!3m2!1d40.7295!2d-73.9887!4m5!1s0x0%3A0x4!2sHigh+Line+Gansevoort+St!3m2!1d40.7398!2d-74.0083!4m5!1s0x0%3A0x5!2sChelsea+Market!3m2!1d40.7424!2d-74.0061!4m5!1s0x0%3A0x6!2sBelasco+Theatre+111+W+44th+St!3m2!1d40.7568!2d-73.9838!4m5!1s0x0%3A0x7!2sRockefeller+Center+Christmas+Tree!3m2!1d40.7587!2d-73.9787!4m5!1s0x0%3A0x8!2sBergdorf+Goodman!3m2!1d40.7637!2d-73.9737!4m5!1s0x0%3A0x9!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="timeline">
@@ -807,8 +789,7 @@
 
     <div class="day-map">
       <div class="map-label">Park Hyatt → JFK</div>
-      <div class="route-map" data-mode="car" data-stops="[[&quot;Park Hyatt&quot;, 40.7653, -73.979], [&quot;JFK&quot;, 40.6413, -73.7781]]"></div>
-      <a class="map-open" href="https://www.google.com/maps/dir/?api=1&amp;origin=40.7653%2C-73.979&amp;destination=40.6413%2C-73.7781&amp;travelmode=driving" target="_blank" rel="noopener">Google 地圖路線 ↗</a>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d60000!2d-73.88!3d40.705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x0%3A0x1!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!4m5!1s0x0%3A0x2!2sJFK+Airport!3m2!1d40.6413!2d-73.7781!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="timeline">
@@ -876,43 +857,6 @@
       if (el && el.getBoundingClientRect().top < 120) current = i;
     });
     navBtns.forEach((btn, i) => btn.classList.toggle('active', i === current));
-  });
-</script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-  // Day route maps: numbered stops joined in visiting order
-  document.querySelectorAll('.route-map').forEach(el => {
-    const stops = JSON.parse(el.dataset.stops);
-    const map = L.map(el, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
-    const pts = stops.map(s => [s[1], s[2]]);
-    const line = L.polyline(pts, { color: '#b8893e', weight: 3, opacity: 0.85, dashArray: '6 6' }).addTo(map);
-    // Follow real streets when the OSM router answers; keep the dashed line otherwise
-    const prof = el.dataset.mode === 'foot' ? 'routed-foot/route/v1/foot' : 'routed-car/route/v1/driving';
-    const coords = pts.map(p => p[1] + ',' + p[0]).join(';');
-    fetch(`https://routing.openstreetmap.de/${prof}/${coords}?overview=full&geometries=geojson`)
-      .then(r => r.json())
-      .then(d => {
-        if (d.code !== 'Ok') return;
-        line.setLatLngs(d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]));
-        line.setStyle({ dashArray: null, weight: 4 });
-      })
-      .catch(() => {});
-    const groups = new Map();
-    stops.forEach((s, i) => {
-      const key = s[1] + ',' + s[2];
-      if (!groups.has(key)) groups.set(key, { s, nums: [] });
-      groups.get(key).nums.push(i + 1);
-    });
-    groups.forEach(({ s, nums }) => {
-      const label = nums.join('·');
-      const icon = L.divIcon({ className: '', html: `<div class="route-pin${nums.length > 1 ? ' wide' : ''}">${label}</div>`, iconSize: null, iconAnchor: [11, 11] });
-      L.marker([s[1], s[2]], { icon }).addTo(map).bindTooltip(`${label}. ${s[0]}`, { direction: 'top', offset: [0, -10] });
-    });
-    map.fitBounds(pts, { padding: [36, 36] });
   });
 </script>
 </body>
