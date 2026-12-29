@@ -166,6 +166,22 @@
   .confirmed-row.settle { background: rgba(158,42,43,0.07); }
   .confirmed-row.settle .confirmed-name, .confirmed-row.settle .confirmed-code { color: var(--red); font-weight: 600; font-size: 15px; }
 
+  .cost-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .cost-fold > summary::-webkit-details-marker { display: none; }
+  .cost-fold > summary::after { content: '▾'; color: var(--moss); font-size: 14px; transition: transform 0.2s; }
+  .cost-fold:not([open]) > summary { border-bottom: none; }
+  .cost-fold:not([open]) > summary::after { transform: rotate(-90deg); }
+  /* private cost view: double-tap the nav logo */
+  body:not(.show-cost) .cost-only { display: none !important; }
+  .nav-logo { cursor: default; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .tl-cost { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 10px; background: rgba(47,90,74,0.08); color: var(--moss); font-size: 12px; letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+  .tl-cost-note { color: rgba(26,31,43,0.45); }
+  .day-cost { margin-top: 8px; font-size: 13px; color: var(--moss); letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .day-extra { margin: 4px 0 0; padding-left: 28px; font-size: 12px; color: rgba(26,31,43,0.5); line-height: 1.8; }
+  .day-extra span:not(:last-child)::after { content: ' · '; }
+  @media (max-width: 768px) { .day-extra { padding-left: 0; } }
+  @media print { .cost-only { display: none !important; } }
+
   /* ── DIVIDER ── */
   .divider { display: flex; align-items: center; gap: 16px; padding: 0 24px; max-width: 800px; margin: 0 auto; }
   .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(184,137,62,0.3), transparent); }
@@ -374,7 +390,7 @@
 <section class="overview">
   <p class="section-label">行程概覽</p>
   <h2 class="overview-title">紐約·四晚</h2>
-  <p class="overview-desc">聖誕夜飛到 JFK。25 日在 At Cave 和 Jiang Shu 吃晚餐，26 日在 L'Abeille 和 Howard 吃晚餐，27 日看 Morgan Library、喝下午茶，晚上看 Maybe Happy Ending，28 日回洛杉磯。</p>
+  <p class="overview-desc">聖誕夜飛到 JFK。25 日在 At Cave 和 Jiang Shu 吃晚餐，26 日在 L'Abeille 和 Howard 吃晚餐，27 日看 Morgan Library、到 Battery Park 看自由女神，晚上看 The Lion King，28 日回洛杉磯。</p>
   <div class="info-cards">
     <div class="info-card">
       <div class="info-card-icon">✈️</div>
@@ -404,7 +420,7 @@
     </div>
     <div class="confirmed-row">
       <div class="confirmed-name">Park Hyatt New York · 12/24–12/28 · 4晚 · GOH 含早餐</div>
-      <div class="confirmed-code pending">⚠️ 待訂位</div>
+      <div class="confirmed-code">✅ 確認</div>
     </div>
     <div class="confirmed-row">
       <div class="confirmed-name">宵夜（12/24，抵達後）</div>
@@ -427,27 +443,19 @@
       <div class="confirmed-code">✅ 確認</div>
     </div>
     <div class="confirmed-row">
-      <div class="confirmed-name">Morgan Library（12/27 11:00 AM）</div>
-      <div class="confirmed-code pending">⚠️ 待訂位</div>
+      <div class="confirmed-name">Morgan Library（12/27）</div>
+      <div class="confirmed-code">✅ 確認</div>
     </div>
     <div class="confirmed-row">
-      <div class="confirmed-name">Cha-An · 下午茶（12/27 2:00 PM）</div>
-      <div class="confirmed-code pending">⚠️ 待訂位</div>
-    </div>
-    <div class="confirmed-row">
-      <div class="confirmed-name">晚餐（12/27，開演前）</div>
-      <div class="confirmed-code pending">⚠️ 待訂位</div>
-    </div>
-    <div class="confirmed-row">
-      <div class="confirmed-name">Maybe Happy Ending · 12/27 7:00 PM · Belasco Theatre</div>
-      <div class="confirmed-code pending">⚠️ 待訂位</div>
+      <div class="confirmed-name">The Lion King · 12/27 6:30 PM · Minskoff Theatre</div>
+      <div class="confirmed-code">✅ 確認</div>
     </div>
     <div class="confirmed-row">
       <div class="confirmed-name">Park Hyatt → JFK · Blade 專車 · 12/28 3:00 PM<br><span style="font-size:12px;color:rgba(26,31,43,0.5)">Patty · Donald ｜ Bilt 訂位 ｜ 直升機取消，改專車</span></div>
       <div class="confirmed-code">457207</div>
     </div>
     <div class="confirmed-row">
-      <div class="confirmed-name">JFK → LAX · B6 2715（捷藍航空）· 12/28 5:59 PM → 9:20 PM<br><span style="font-size:12px;color:rgba(26,31,43,0.5)">Patty · Donald ｜ TrueBlue 點數 ｜ 6 小時 21 分</span></div>
+      <div class="confirmed-name">JFK → LAX · B6 2715（捷藍航空）· 12/28 5:59 PM → 9:20 PM<br><span style="font-size:12px;color:rgba(26,31,43,0.5)">Patty · Donald ｜ TrueBlue 點數 ｜ 升等 Mint ｜ 6 小時 21 分</span></div>
       <div class="confirmed-code">GPYUXY</div>
     </div>
   </div>
@@ -466,6 +474,7 @@
         <div class="day-date">12月24日 · 週四 · 平安夜</div>
         <div class="day-title">洛杉磯 → 紐約</div>
         <div class="day-subtitle">AA4 LAX 1:30 PM → JFK 9:52 PM · 入住 Park Hyatt · 宵夜</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -491,6 +500,7 @@
           <span class="timeline-tag tag-culture">Patty · Donald</span>
           <div class="timeline-name">✈️ AA4 LAX → JFK</div>
           <div class="timeline-desc">5 小時 22 分。</div>
+          <div class="tl-cost cost-only" data-usd="11.20">US$11.20<span class="tl-cost-note"> · Alaska 哩程＋稅 2 × US$5.60</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -520,6 +530,7 @@
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="65.96">Lyft US$65.96</span></div>
   </div>
 
   <!-- ═══ DAY 2 ═══ -->
@@ -530,6 +541,7 @@
         <div class="day-date">12月25日 · 週五 · 聖誕節</div>
         <div class="day-title">聖誕節 · Jiang Shu</div>
         <div class="day-subtitle">Park Hyatt 早餐 · Shogun Omakase 午餐 · Central Park · 4 點和 Jiang Shu · At Cave 晚餐</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -584,6 +596,7 @@
         </div>
       </div>
     </div>
+    <div class="day-extra cost-only">其他：<span data-usd="26.91">Lyft US$26.91</span><span data-usd="17.54">Lyft US$17.54</span></div>
   </div>
 
   <!-- ═══ DAY 3 ═══ -->
@@ -594,6 +607,7 @@
         <div class="day-date">12月26日 · 週六</div>
         <div class="day-title">逛下城 · Patty 和 Howard</div>
         <div class="day-subtitle">Park Hyatt 早餐 · Nolita · SoHo · 午餐 · 2 點 Patty 和 Howard · Donald 自由行 · L'Abeille 晚餐 · 洛克斐勒中心聖誕樹</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -683,19 +697,20 @@
       <div class="day-header-info">
         <div class="day-date">12月27日 · 週日</div>
         <div class="day-title">兩人的一天</div>
-        <div class="day-subtitle">Park Hyatt 早餐 · Morgan Library · Cha-An 下午茶 · 回飯店休息 · 晚餐 · Maybe Happy Ending</div>
+        <div class="day-subtitle">Park Hyatt 早餐 · Morgan Library · Battery Park · 787 Coffee · 回飯店 · The Lion King</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
     <div class="day-map">
-      <div class="map-label">Morgan Library → Cha-An → Park Hyatt → 劇院</div>
-      <iframe src="https://www.google.com/maps/embed?pb=!1m52!1m12!1m3!1d22000!2d-73.99!3d40.748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m37!3e2!4m5!1s0x0%3A0x1!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!4m5!1s0x0%3A0x2!2sMorgan+Library+225+Madison+Ave+New+York!3m2!1d40.7492!2d-73.9814!4m5!1s0x0%3A0x3!2sCha-An+Teahouse+230+E+9th+St!3m2!1d40.7295!2d-73.9887!4m5!1s0x0%3A0x4!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!4m5!1s0x0%3A0x5!2sBelasco+Theatre+111+W+44th+St!3m2!1d40.7568!2d-73.9838!4m5!1s0x0%3A0x6!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
+      <div class="map-label">Morgan Library → Battery Park → Park Hyatt → 劇院</div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m52!1m12!1m3!1d32000!2d-73.995!3d40.735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m37!3e0!4m5!1s0x0%3A0x1!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!4m5!1s0x0%3A0x2!2sMorgan+Library+225+Madison+Ave+New+York!3m2!1d40.7492!2d-73.9814!4m5!1s0x0%3A0x3!2sBattery+Park+New+York!3m2!1d40.7033!2d-74.017!4m5!1s0x0%3A0x4!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!4m5!1s0x0%3A0x5!2sMinskoff+Theatre+200+W+45th+St+New+York!3m2!1d40.7586!2d-73.986!4m5!1s0x0%3A0x6!2sPark+Hyatt+New+York!3m2!1d40.7653!2d-73.979!5e0!3m2!1szh-TW!2sus!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-dot meal"></div>
-        <div class="timeline-time">9:30 AM</div>
+        <div class="timeline-time">11:00 AM</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">早餐</span>
           <div class="timeline-name">🍳 Park Hyatt 早餐</div>
@@ -704,29 +719,37 @@
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="timeline-time">11:00 AM</div>
+        <div class="timeline-time">早餐後</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-culture">美術館</span>
           <div class="timeline-name">📚 Morgan Library &amp; Museum</div>
-          <div class="timeline-desc">225 Madison Ave（36th St）。計程車約 10 分鐘。J.P. Morgan 的私人圖書館。</div>
+          <div class="timeline-desc">225 Madison Ave（36th St）。J.P. Morgan 的私人圖書館。</div>
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-time">2:00 PM</div>
+        <div class="timeline-dot highlight"></div>
+        <div class="timeline-time">下午</div>
         <div class="timeline-content">
-          <span class="timeline-tag tag-meal">下午茶</span>
-          <div class="timeline-name">🍵 Cha-An</div>
-          <div class="timeline-desc">East Village（230 E 9th St，2 樓）。週末下午茶套餐，官網訂位。Morgan Library 計程車約 15 分鐘。</div>
+          <span class="timeline-tag tag-garden">散步</span>
+          <div class="timeline-name">🗽 Battery Park</div>
+          <div class="timeline-desc">看自由女神。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot meal"></div>
+        <div class="timeline-time">下午</div>
+        <div class="timeline-content">
+          <span class="timeline-tag tag-meal">咖啡</span>
+          <div class="timeline-name">☕ 787 Coffee</div>
+          <div class="timeline-desc">Battery Park 旁邊。</div>
         </div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="timeline-time">3:45 PM</div>
+        <div class="timeline-time">下午</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-hotel">休息</span>
           <div class="timeline-name">🏨 回 Park Hyatt</div>
-          <div class="timeline-desc">Cha-An 計程車約 20 分鐘。開演前休息。</div>
         </div>
       </div>
       <div class="timeline-item">
@@ -734,25 +757,24 @@
         <div class="timeline-time">5:30 PM</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">晚餐</span>
-          <div class="timeline-name">🍽️ 晚餐</div>
+          <div class="timeline-name">🍟 McDonald's 外送</div>
         </div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot highlight"></div>
-        <div class="timeline-time">7:00 PM</div>
+        <div class="timeline-time">6:30 PM</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-culture">音樂劇</span>
-          <div class="timeline-name">🎭 Maybe Happy Ending</div>
-          <div class="timeline-desc">Belasco Theatre（111 W 44th St）。約 1 小時 45 分，無中場。</div>
+          <div class="timeline-name">🎭 The Lion King</div>
+          <div class="timeline-desc">Minskoff Theatre（200 W 45th St）。</div>
         </div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot meal"></div>
-        <div class="timeline-time">9:00 PM</div>
+        <div class="timeline-time">9:30 PM</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">宵夜</span>
-          <div class="timeline-name">🍸 宵夜（可選）</div>
-          <div class="timeline-desc">The Russian Tea Room（150 W 57th St，飯店隔壁）或飯店的 The Living Room。</div>
+          <div class="timeline-name">🍗 Bonchon 炸雞外送</div>
         </div>
       </div>
     </div>
@@ -765,7 +787,8 @@
       <div class="day-header-info">
         <div class="day-date">12月28日 · 週一</div>
         <div class="day-title">紐約 → 洛杉磯</div>
-        <div class="day-subtitle">Park Hyatt 早餐 · 3 點退房 · Blade 專車到 JFK · B6 2715 JFK 5:59 PM → LAX 9:20 PM</div>
+        <div class="day-subtitle">Park Hyatt 早餐 · 3 點退房 · Blade 專車到 JFK · B6 2715 Mint JFK 5:59 PM → LAX 9:20 PM</div>
+        <div class="day-cost cost-only"></div>
       </div>
     </div>
 
@@ -777,7 +800,7 @@
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-dot meal"></div>
-        <div class="timeline-time">8:30 AM</div>
+        <div class="timeline-time">11:00 AM</div>
         <div class="timeline-content">
           <span class="timeline-tag tag-meal">早餐</span>
           <div class="timeline-name">🍳 Park Hyatt 早餐</div>
@@ -799,7 +822,8 @@
         <div class="timeline-content">
           <span class="timeline-tag tag-culture">Patty · Donald</span>
           <div class="timeline-name">✈️ B6 2715 JFK → LAX</div>
-          <div class="timeline-desc">6 小時 21 分。</div>
+          <div class="timeline-desc">6 小時 21 分。升等 Mint 商務艙。</div>
+          <div class="tl-cost cost-only" data-usd="11.20">US$11.20<span class="tl-cost-note"> · TrueBlue 點數＋稅 2 × US$5.60</span></div>
         </div>
       </div>
       <div class="timeline-item">
@@ -813,6 +837,20 @@
     </div>
   </div>
 
+</div>
+
+<!-- TRIP COST -->
+<div class="confirmed-section split-section cost-only">
+  <div class="confirmed-inner">
+    <details class="cost-fold">
+    <summary class="confirmed-header"><h3>💰 旅費</h3></summary>
+    <div class="split-group">機票 · 交通</div>
+    <div class="confirmed-row"><div class="confirmed-name">AA4 LAX → JFK · Patty · Donald（Alaska 哩程＋稅 2 × $5.60）</div><div class="confirmed-code">US$11.20</div></div>
+    <div class="confirmed-row"><div class="confirmed-name">捷藍 B6 2715 JFK → LAX · Patty · Donald（TrueBlue 點數＋稅 2 × $5.60）</div><div class="confirmed-code">US$11.20</div></div>
+    <div class="confirmed-row"><div class="confirmed-name">Lyft × 3 · 12/24–12/25（$65.96、$26.91、$17.54）</div><div class="confirmed-code">US$110.41</div></div>
+    <div class="confirmed-row subtotal"><div class="confirmed-name">目前合計（12/29，刷卡陸續入帳）</div><div class="confirmed-code">US$132.81</div></div>
+    </details>
+  </div>
 </div>
 
 <footer>
@@ -838,6 +876,27 @@
       window.scrollTo({ top, behavior: 'smooth' });
     }
   }
+
+  // Private cost view: double-tap / double-click the logo. Remembered on this device only.
+  (function () {
+    const KEY = 'ny-show-cost';
+    const body = document.body;
+    const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+    const apply = on => { body.classList.toggle('show-cost', on); try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} };
+    const money = (u, e) => [u ? 'US$' + u.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '', e ? '€' + e.toFixed(2) : ''].filter(Boolean).join(' · ');
+    document.querySelectorAll('.day-block').forEach(day => {
+      let u = 0, e = 0;
+      day.querySelectorAll('[data-usd]').forEach(el => { u += parseFloat(el.dataset.usd) || 0; e += parseFloat(el.dataset.eur) || 0; });
+      const out = day.querySelector('.day-cost');
+      if (out) out.textContent = (u || e) ? '當天 ' + money(u, e) : '';
+    });
+    if (location.hash === '#cost') apply(true); else apply(read());
+    let last = 0;
+    document.querySelector('.nav-logo').addEventListener('click', () => {
+      const now = Date.now();
+      if (now - last < 400) { apply(!body.classList.contains('show-cost')); last = 0; } else last = now;
+    });
+  })();
 
   // Highlight active nav btn on scroll
   const dayIds = ['day1','day2','day3','day4','day5'];
